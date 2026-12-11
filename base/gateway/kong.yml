@@ -83,10 +83,26 @@ services:
 
 # Plugins globales (todas las rutas)
 plugins:
+  - name: pre-function
+    config:
+      access:
+        - |
+          local id = kong.request.get_header("X-Request-Id")
+          if id and (#id < 8 or #id > 64 or not id:match("^[A-Za-z0-9._-]+$")) then
+            kong.service.request.clear_header("X-Request-Id")
+          end
+
   - name: correlation-id
-    config: {header_name: X-Request-Id, generator: uuid, echo_downstream: true}
+    config:
+      header_name: X-Request-Id
+      generator: uuid
+      echo_downstream: true
+
   - name: request-size-limiting
-    config: {allowed_payload_size: 1, size_unit: megabytes}
+    config:
+      allowed_payload_size: 1
+      size_unit: megabytes
+
   - name: response-transformer
     config:
       add:
