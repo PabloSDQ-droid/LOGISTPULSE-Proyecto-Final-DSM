@@ -5,3 +5,7 @@ GRANT USAGE ON SCHEMA master, ods, dw, mart_ops, mart_commercial, semantic, teor
 GRANT SELECT ON ALL TABLES IN SCHEMA master, ods, dw, mart_ops, mart_commercial, semantic, teoria TO lp_reader;
 ALTER DEFAULT PRIVILEGES IN SCHEMA master, ods, dw, mart_ops, mart_commercial, semantic, teoria
     GRANT SELECT ON TABLES TO lp_reader;
+-- Lectura para autoservicio (Grafana, estudiantes)
+GRANT USAGE ON SCHEMA agent TO lp_reader;
+GRANT SELECT ON ALL TABLES IN SCHEMA agent TO lp_reader;
+
