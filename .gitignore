@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+audit.jsonl
+target/
+*.log
+zap-out/
+agent-extras.txt
+
+.idea/
+*.iml
+.venv/
