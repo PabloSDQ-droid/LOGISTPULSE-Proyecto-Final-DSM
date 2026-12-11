@@ -12,4 +12,11 @@
     <Class name="~com\.logistpulse\.lab\.domain\..*"/>
     <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,NP_NONNULL_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR"/>
   </Match>
+  <!-- parse compara nombres publicos de permisos al cargar la configuracion.
+     La autenticacion compara hashes mediante MessageDigest.isEqual. -->
+  <Match>
+    <Class name="com.logistpulse.lab.security.ApiKeyRegistry"/>
+    <Method name="parse" params="java.lang.String"/>
+    <Bug pattern="UNSAFE_HASH_EQUALS"/>
+  </Match>
 </FindBugsFilter>
