@@ -1,0 +1,30 @@
+{
+  "scope": "Payload persistido en Outbox comparado con el envelope contractual",
+  "required_fields": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "occurredAt",
+    "correlationId",
+    "producer",
+    "payload"
+  ],
+  "results": [
+    {
+      "outbox_row_id": 1,
+      "observed_payload": "5",
+      "envelope_valid": false,
+      "errors": [
+        "5 is not of type 'object'"
+      ]
+    },
+    {
+      "outbox_row_id": 2,
+      "observed_payload": "6",
+      "envelope_valid": false,
+      "errors": [
+        "6 is not of type 'object'"
+      ]
+    }
+  ]
+}

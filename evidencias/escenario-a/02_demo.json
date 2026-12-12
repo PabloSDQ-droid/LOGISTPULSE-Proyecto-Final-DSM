@@ -1,0 +1,416 @@
+{
+  "timestamp": "2026-12-12T00:20:55.052651+00:00",
+  "result": "PASS",
+  "requests": [
+    {
+      "timestamp": "2026-12-12T00:20:55.171086+00:00",
+      "method": "GET",
+      "endpoint": "/robots",
+      "request_id": "a-66ea1db334384ff18ffac7475665fbac",
+      "response_request_id": "a-66ea1db334384ff18ffac7475665fbac",
+      "idempotency_key": null,
+      "body": null,
+      "status": 200,
+      "response": [
+        {
+          "id": 2,
+          "code": "AMR-02",
+          "x": 0,
+          "y": 0,
+          "battery": 90,
+          "status": "IDLE"
+        },
+        {
+          "id": 3,
+          "code": "AMR-03",
+          "x": 0,
+          "y": 0,
+          "battery": 80,
+          "status": "IDLE"
+        },
+        {
+          "id": 4,
+          "code": "AMR-04",
+          "x": 0,
+          "y": 0,
+          "battery": 70,
+          "status": "IDLE"
+        },
+        {
+          "id": 5,
+          "code": "AMR-05",
+          "x": 0,
+          "y": 0,
+          "battery": 15,
+          "status": "IDLE"
+        },
+        {
+          "id": 1,
+          "code": "AMR-01",
+          "x": 0,
+          "y": 0,
+          "battery": 100,
+          "status": "BUSY"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-12T00:20:55.364886+00:00",
+      "method": "GET",
+      "endpoint": "/orders/7",
+      "request_id": "a-4ea353b769754850bd45f32375ca80bf",
+      "response_request_id": "a-4ea353b769754850bd45f32375ca80bf",
+      "idempotency_key": null,
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": 7,
+        "code": "LP-A871DC59",
+        "customer": "DEMO A - DATOS SINTETICOS",
+        "destX": 3,
+        "destY": 0,
+        "status": "CREATED",
+        "warehouse": "CD Quito Norte",
+        "robot": null,
+        "etaMinutes": null,
+        "createdAt": "2026-12-12T00:17:15.760456Z",
+        "links": {
+          "self": "http://localhost:8080/api/orders/7",
+          "collection": "http://localhost:8080/api/orders",
+          "dispatch": "http://localhost:8080/api/orders/7/dispatch",
+          "to-cancelled": "http://localhost:8080/api/orders/7/transitions"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-12T00:20:55.388223+00:00",
+      "method": "GET",
+      "endpoint": "/orders/8",
+      "request_id": "a-6d28aaf366914ee5b9a3cc431edae642",
+      "response_request_id": "a-6d28aaf366914ee5b9a3cc431edae642",
+      "idempotency_key": null,
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": 8,
+        "code": "LP-AF71EDE3",
+        "customer": "DEMO A - DATOS SINTETICOS",
+        "destX": 6,
+        "destY": 0,
+        "status": "CREATED",
+        "warehouse": "CD Quito Norte",
+        "robot": null,
+        "etaMinutes": null,
+        "createdAt": "2026-12-12T00:17:15.780865Z",
+        "links": {
+          "self": "http://localhost:8080/api/orders/8",
+          "collection": "http://localhost:8080/api/orders",
+          "dispatch": "http://localhost:8080/api/orders/8/dispatch",
+          "to-cancelled": "http://localhost:8080/api/orders/8/transitions"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-12T00:20:55.983284+00:00",
+      "method": "POST",
+      "endpoint": "/trips",
+      "request_id": "a-d7ad994539fb4623bf78758e1640a647",
+      "response_request_id": "a-d7ad994539fb4623bf78758e1640a647",
+      "idempotency_key": "A-c0118683dda54932b949b2eaea0873e2",
+      "body": {
+        "robot": "AMR-02",
+        "orders": [
+          "LP-AE87DEB5",
+          "LP-A6DF0852"
+        ]
+      },
+      "status": 201,
+      "response": {
+        "id": 1,
+        "idempotencyKey": "A-c0118683dda54932b949b2eaea0873e2",
+        "robot": "AMR-02",
+        "orders": [
+          "LP-AE87DEB5",
+          "LP-A6DF0852"
+        ],
+        "cost": 12,
+        "createdAt": "2026-12-12T00:20:55.874746493Z"
+      }
+    },
+    {
+      "timestamp": "2026-12-12T00:20:56.027225+00:00",
+      "method": "GET",
+      "endpoint": "/robots",
+      "request_id": "a-d897134209254e26a862d26bdeabae7f",
+      "response_request_id": "a-d897134209254e26a862d26bdeabae7f",
+      "idempotency_key": null,
+      "body": null,
+      "status": 200,
+      "response": [
+        {
+          "id": 3,
+          "code": "AMR-03",
+          "x": 0,
+          "y": 0,
+          "battery": 80,
+          "status": "IDLE"
+        },
+        {
+          "id": 4,
+          "code": "AMR-04",
+          "x": 0,
+          "y": 0,
+          "battery": 70,
+          "status": "IDLE"
+        },
+        {
+          "id": 5,
+          "code": "AMR-05",
+          "x": 0,
+          "y": 0,
+          "battery": 15,
+          "status": "IDLE"
+        },
+        {
+          "id": 1,
+          "code": "AMR-01",
+          "x": 0,
+          "y": 0,
+          "battery": 100,
+          "status": "BUSY"
+        },
+        {
+          "id": 2,
+          "code": "AMR-02",
+          "x": 0,
+          "y": 0,
+          "battery": 78,
+          "status": "BUSY"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-12T00:20:56.078141+00:00",
+      "method": "POST",
+      "endpoint": "/trips",
+      "request_id": "a-d5e6159e5e964404ae18b133a436329a",
+      "response_request_id": "a-d5e6159e5e964404ae18b133a436329a",
+      "idempotency_key": "A-c0118683dda54932b949b2eaea0873e2",
+      "body": {
+        "robot": "AMR-02",
+        "orders": [
+          "LP-AE87DEB5",
+          "LP-A6DF0852"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "id": 1,
+        "idempotencyKey": "A-c0118683dda54932b949b2eaea0873e2",
+        "robot": "AMR-02",
+        "orders": [
+          "LP-AE87DEB5",
+          "LP-A6DF0852"
+        ],
+        "cost": 12,
+        "createdAt": "2026-12-12T00:20:55.874746Z"
+      }
+    },
+    {
+      "timestamp": "2026-12-12T00:20:56.090154+00:00",
+      "method": "GET",
+      "endpoint": "/robots",
+      "request_id": "a-b44c6bc65b9247ed8a5c199cf57a1084",
+      "response_request_id": "a-b44c6bc65b9247ed8a5c199cf57a1084",
+      "idempotency_key": null,
+      "body": null,
+      "status": 200,
+      "response": [
+        {
+          "id": 3,
+          "code": "AMR-03",
+          "x": 0,
+          "y": 0,
+          "battery": 80,
+          "status": "IDLE"
+        },
+        {
+          "id": 4,
+          "code": "AMR-04",
+          "x": 0,
+          "y": 0,
+          "battery": 70,
+          "status": "IDLE"
+        },
+        {
+          "id": 5,
+          "code": "AMR-05",
+          "x": 0,
+          "y": 0,
+          "battery": 15,
+          "status": "IDLE"
+        },
+        {
+          "id": 1,
+          "code": "AMR-01",
+          "x": 0,
+          "y": 0,
+          "battery": 100,
+          "status": "BUSY"
+        },
+        {
+          "id": 2,
+          "code": "AMR-02",
+          "x": 0,
+          "y": 0,
+          "battery": 78,
+          "status": "BUSY"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-12T00:20:56.164400+00:00",
+      "method": "POST",
+      "endpoint": "/trips",
+      "request_id": "a-e876b5aff01e47e786b8a7dc3331891d",
+      "response_request_id": "a-e876b5aff01e47e786b8a7dc3331891d",
+      "idempotency_key": "A-RECHAZO-0585c8f7ba5141d6b4b90bb7a2ff547e",
+      "body": {
+        "robot": "AMR-05",
+        "orders": [
+          "LP-A871DC59",
+          "LP-AF71EDE3"
+        ]
+      },
+      "status": 409,
+      "response": {
+        "status": 409,
+        "error": "Bater\u00eda insuficiente: costo 12 con 15 % y reserva 20 %"
+      }
+    },
+    {
+      "timestamp": "2026-12-12T00:20:56.176670+00:00",
+      "method": "GET",
+      "endpoint": "/robots",
+      "request_id": "a-d90e99bc41df4f23ab57f8c9b9c407d7",
+      "response_request_id": "a-d90e99bc41df4f23ab57f8c9b9c407d7",
+      "idempotency_key": null,
+      "body": null,
+      "status": 200,
+      "response": [
+        {
+          "id": 3,
+          "code": "AMR-03",
+          "x": 0,
+          "y": 0,
+          "battery": 80,
+          "status": "IDLE"
+        },
+        {
+          "id": 4,
+          "code": "AMR-04",
+          "x": 0,
+          "y": 0,
+          "battery": 70,
+          "status": "IDLE"
+        },
+        {
+          "id": 5,
+          "code": "AMR-05",
+          "x": 0,
+          "y": 0,
+          "battery": 15,
+          "status": "IDLE"
+        },
+        {
+          "id": 1,
+          "code": "AMR-01",
+          "x": 0,
+          "y": 0,
+          "battery": 100,
+          "status": "BUSY"
+        },
+        {
+          "id": 2,
+          "code": "AMR-02",
+          "x": 0,
+          "y": 0,
+          "battery": 78,
+          "status": "BUSY"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-12T00:20:56.187841+00:00",
+      "method": "GET",
+      "endpoint": "/orders/7",
+      "request_id": "a-51d6c879f85b4281a074ca028108d452",
+      "response_request_id": "a-51d6c879f85b4281a074ca028108d452",
+      "idempotency_key": null,
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": 7,
+        "code": "LP-A871DC59",
+        "customer": "DEMO A - DATOS SINTETICOS",
+        "destX": 3,
+        "destY": 0,
+        "status": "CREATED",
+        "warehouse": "CD Quito Norte",
+        "robot": null,
+        "etaMinutes": null,
+        "createdAt": "2026-12-12T00:17:15.760456Z",
+        "links": {
+          "self": "http://localhost:8080/api/orders/7",
+          "collection": "http://localhost:8080/api/orders",
+          "dispatch": "http://localhost:8080/api/orders/7/dispatch",
+          "to-cancelled": "http://localhost:8080/api/orders/7/transitions"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-12T00:20:56.219433+00:00",
+      "method": "GET",
+      "endpoint": "/orders/8",
+      "request_id": "a-fa35adca038b43a6bbcfcbc14fca740e",
+      "response_request_id": "a-fa35adca038b43a6bbcfcbc14fca740e",
+      "idempotency_key": null,
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": 8,
+        "code": "LP-AF71EDE3",
+        "customer": "DEMO A - DATOS SINTETICOS",
+        "destX": 6,
+        "destY": 0,
+        "status": "CREATED",
+        "warehouse": "CD Quito Norte",
+        "robot": null,
+        "etaMinutes": null,
+        "createdAt": "2026-12-12T00:17:15.780865Z",
+        "links": {
+          "self": "http://localhost:8080/api/orders/8",
+          "collection": "http://localhost:8080/api/orders",
+          "dispatch": "http://localhost:8080/api/orders/8/dispatch",
+          "to-cancelled": "http://localhost:8080/api/orders/8/transitions"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "statuses": [
+      201,
+      200,
+      409
+    ],
+    "trip_id": 1,
+    "cost": 12,
+    "battery_sequence": [
+      90,
+      78,
+      78
+    ],
+    "rejected_robot_unchanged": true,
+    "rejected_orders_unchanged": true
+  }
+}

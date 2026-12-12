@@ -1,0 +1,4 @@
+api-1  | 2026-12-12T00:20:56.278Z  INFO [] 1 --- [logistpulse-lab] [   scheduling-1] c.l.l.messaging.DispatchEventPublisher   : Evento order.dispatched publicado id=5
+api-1  | 2026-12-12T00:20:56.295Z  INFO [] 1 --- [logistpulse-lab] [   scheduling-1] c.l.l.messaging.DispatchEventPublisher   : Evento order.dispatched publicado id=6
+api-1  | 2026-12-12T00:20:56.334Z  INFO [] 1 --- [logistpulse-lab] [ntContainer#0-1] c.l.lab.messaging.FleetListener          : Flota recibió order.dispatched id=5
+api-1  | 2026-12-12T00:20:56.356Z  INFO [] 1 --- [logistpulse-lab] [ntContainer#0-1] c.l.lab.messaging.FleetListener          : Flota recibió order.dispatched id=6
