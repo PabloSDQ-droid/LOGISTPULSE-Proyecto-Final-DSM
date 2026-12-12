@@ -1,0 +1,335 @@
+{
+  "classification": "SIMULACION_CON_SUPUESTOS",
+  "scenario": "normal",
+  "days": 20,
+  "seed": 1,
+  "assumptions": {
+    "_aviso": "TODOS los valores son SUPUESTOS ilustrativos para que el modelo corra. Sustitúyalos por datos reales (p. ej. de la operación de DANEC) antes de afirmar ahorros. Cada equipo debe justificar o corregir los que use.",
+    "orders_per_day": 30,
+    "arrival_window_min": 480,
+    "horizon_min": 1440,
+    "wave_min": 30,
+    "min_per_cost_unit": 2.0,
+    "robots": 5,
+    "charge_threshold": 40,
+    "charge_min": 60,
+    "segments": {
+      "CORPORATE": {
+        "share": 0.2,
+        "priority": 3,
+        "sla_min": 120
+      },
+      "PYME": {
+        "share": 0.3,
+        "priority": 2,
+        "sla_min": 180
+      },
+      "RETAIL": {
+        "share": 0.5,
+        "priority": 1,
+        "sla_min": 240
+      }
+    },
+    "manual": {
+      "group_size": 4,
+      "cost_underestimate": 0.25,
+      "error_rate": 0.03,
+      "abort_fraction": 0.5,
+      "abort_min": 30,
+      "rework_delay_min": 90,
+      "plan_min_per_order": 4.0
+    },
+    "system": {
+      "max_stops": 8,
+      "error_rate": 0.005,
+      "review_min_per_trip": 2.0
+    },
+    "autonomy": {
+      "_aviso": "Solo se usa con --autonomia. Supuestos ILUSTRATIVOS sobre el costo y el beneficio de que una persona apruebe cada viaje (nivel 1) o solo los de mayor riesgo (nivel 2).",
+      "approval_delay_min": 20,
+      "approval_min_per_trip": 3.0,
+      "human_catch_rate": 0.5,
+      "low_risk_max_stops": 3,
+      "low_risk_battery_margin": 10
+    },
+    "money": {
+      "cost_per_cost_unit_usd": 0.06,
+      "rework_cost_per_failed_order_usd": 6.0,
+      "late_penalty_per_order_usd": 4.0,
+      "planner_hourly_usd": 7.5,
+      "working_days_per_month": 22,
+      "holding_usd_per_unit_day": 0.03,
+      "box_usd": 0.35,
+      "po_fixed_usd": 4.0,
+      "stockout_cost_per_order_usd": 8.0,
+      "buyer_hourly_usd": 6.0,
+      "packer_hourly_usd": 4.5
+    },
+    "cadena": {
+      "_aviso": "SUPUESTOS ilustrativos de la cadena inventario→pedidos→reposición→packing. Cámbienlos con datos reales (ver docs/SOLICITUD_DATOS_DANEC.md, bloque B).",
+      "skus": 12,
+      "lines_per_order": [
+        1,
+        4
+      ],
+      "qty_per_line": [
+        1,
+        3
+      ],
+      "box_capacity": 10,
+      "initial_cover_days": 8,
+      "lead_time_days": 2,
+      "manual": {
+        "review_every_days": 5,
+        "order_up_to_days": 6,
+        "forecast_bias": -0.25,
+        "min_per_sku_review": 1.5,
+        "pack_min_fixed": 4.0,
+        "pack_min_per_box": 2.0,
+        "pack_error_rate": 0.03
+      },
+      "sistema": {
+        "safety_days": 2.0,
+        "order_up_to_days": 6,
+        "window_days": 7,
+        "min_per_po_review": 1.0,
+        "pack_min_fixed": 1.5,
+        "pack_min_per_box": 1.2,
+        "pack_error_rate": 0.005
+      }
+    }
+  },
+  "cadena": {
+    "days": 20,
+    "seed": 1,
+    "rows": [
+      {
+        "policy": "0 · todo manual",
+        "fallidos_pct": 16.666666666666668,
+        "fallidos_bateria_pct": 14.0,
+        "fallidos_error_pct": 2.6666666666666665,
+        "sla_pct": 84.83333333333333,
+        "sla_corporate_pct": 78.87323943661971,
+        "sin_entregar_pct": 12.0,
+        "horas_planificacion_dia": 1.7600000000000002,
+        "costo_dia_usd": 165.5085,
+        "costo_por_pedido_usd": 5.5169500000000005,
+        "componentes_dia_usd": {
+          "movimiento": 23.201999999999998,
+          "retrabajo": 30.0,
+          "penalidad_sla": 18.2,
+          "personal_planificacion": 13.2,
+          "inventario": 11.0265,
+          "compras": 7.2,
+          "empaque": 33.519999999999996,
+          "reposicion_personal": 0.36,
+          "quiebres": 28.8
+        },
+        "validator_rejections": 0,
+        "aprobaciones_dia": 0.0,
+        "viajes_autonomos_pct": 0.0,
+        "falta_producto_pct": 12.0,
+        "error_empaque_pct": 2.3333333333333335,
+        "fallidos_total_pct": 31.0,
+        "nivel_servicio_pct": 88.0,
+        "cajas_por_pedido": 1.621212121212121,
+        "llenado_cajas_pct": 67.53504672897196,
+        "cobertura_dias": 2.4503333333333335,
+        "horas_persona_cadena_dia": 3.246666666666667,
+        "ordenes_compra_dia": 1.8,
+        "ahorro_mes_usd": 0.0,
+        "horas_liberadas_dia": 4.440892098500626e-16,
+        "fte_liberados": 5.551115123125783e-17
+      },
+      {
+        "policy": "1 · + reposición con punto de pedido",
+        "fallidos_pct": 22.0,
+        "fallidos_bateria_pct": 18.5,
+        "fallidos_error_pct": 3.5,
+        "sla_pct": 96.0,
+        "sla_corporate_pct": 85.21126760563381,
+        "sin_entregar_pct": 0.16666666666666666,
+        "horas_planificacion_dia": 1.9966666666666666,
+        "costo_dia_usd": 155.8035,
+        "costo_por_pedido_usd": 5.19345,
+        "componentes_dia_usd": {
+          "movimiento": 26.327999999999996,
+          "retrabajo": 39.6,
+          "penalidad_sla": 4.8,
+          "personal_planificacion": 14.975,
+          "inventario": 16.4955,
+          "compras": 13.8,
+          "empaque": 39.06,
+          "reposicion_personal": 0.345,
+          "quiebres": 0.4
+        },
+        "validator_rejections": 0,
+        "aprobaciones_dia": 0.0,
+        "viajes_autonomos_pct": 0.0,
+        "falta_producto_pct": 0.16666666666666666,
+        "error_empaque_pct": 3.0,
+        "fallidos_total_pct": 25.166666666666668,
+        "nivel_servicio_pct": 99.83333333333333,
+        "cajas_por_pedido": 1.647746243739566,
+        "llenado_cajas_pct": 68.5612968591692,
+        "cobertura_dias": 3.6656666666666666,
+        "horas_persona_cadena_dia": 3.6991666666666667,
+        "ordenes_compra_dia": 3.45,
+        "ahorro_mes_usd": 213.50999999999965,
+        "horas_liberadas_dia": -0.6891666666666656,
+        "fte_liberados": -0.0861458333333332
+      },
+      {
+        "policy": "2 · + packing optimizado",
+        "fallidos_pct": 23.5,
+        "fallidos_bateria_pct": 20.0,
+        "fallidos_error_pct": 3.5,
+        "sla_pct": 96.33333333333333,
+        "sla_corporate_pct": 87.32394366197182,
+        "sin_entregar_pct": 0.16666666666666666,
+        "horas_planificacion_dia": 1.9966666666666666,
+        "costo_dia_usd": 145.14287500000006,
+        "costo_por_pedido_usd": 4.838095833333335,
+        "componentes_dia_usd": {
+          "movimiento": 25.631999999999998,
+          "retrabajo": 42.3,
+          "penalidad_sla": 4.4,
+          "personal_planificacion": 14.975,
+          "inventario": 16.4955,
+          "compras": 13.8,
+          "empaque": 26.795375000000046,
+          "reposicion_personal": 0.345,
+          "quiebres": 0.4
+        },
+        "validator_rejections": 0,
+        "aprobaciones_dia": 0.0,
+        "viajes_autonomos_pct": 0.0,
+        "falta_producto_pct": 0.16666666666666666,
+        "error_empaque_pct": 1.0,
+        "fallidos_total_pct": 24.666666666666668,
+        "nivel_servicio_pct": 99.83333333333333,
+        "cajas_por_pedido": 1.641068447412354,
+        "llenado_cajas_pct": 68.84028484231943,
+        "cobertura_dias": 3.6656666666666666,
+        "horas_persona_cadena_dia": 1.7892500000000116,
+        "ordenes_compra_dia": 3.45,
+        "ahorro_mes_usd": 448.0437499999986,
+        "horas_liberadas_dia": 1.2207499999999896,
+        "fte_liberados": 0.1525937499999987
+      },
+      {
+        "policy": "3 · + despacho optimizado",
+        "fallidos_pct": 0.5,
+        "fallidos_bateria_pct": 0.0,
+        "fallidos_error_pct": 0.5,
+        "sla_pct": 99.66666666666667,
+        "sla_corporate_pct": 99.29577464788733,
+        "sin_entregar_pct": 0.16666666666666666,
+        "horas_planificacion_dia": 0.4616666666666666,
+        "costo_dia_usd": 83.19637500000005,
+        "costo_por_pedido_usd": 2.7732125000000014,
+        "componentes_dia_usd": {
+          "movimiento": 20.598,
+          "retrabajo": 0.9,
+          "penalidad_sla": 0.4,
+          "personal_planificacion": 3.4625,
+          "inventario": 16.4955,
+          "compras": 13.8,
+          "empaque": 26.795375000000046,
+          "reposicion_personal": 0.345,
+          "quiebres": 0.4
+        },
+        "validator_rejections": 0,
+        "aprobaciones_dia": 0.0,
+        "viajes_autonomos_pct": 0.0,
+        "falta_producto_pct": 0.16666666666666666,
+        "error_empaque_pct": 1.0,
+        "fallidos_total_pct": 1.6666666666666667,
+        "nivel_servicio_pct": 99.83333333333333,
+        "cajas_por_pedido": 1.641068447412354,
+        "llenado_cajas_pct": 68.84028484231943,
+        "cobertura_dias": 3.6656666666666666,
+        "horas_persona_cadena_dia": 1.7892500000000116,
+        "ordenes_compra_dia": 3.45,
+        "ahorro_mes_usd": 1810.866749999999,
+        "horas_liberadas_dia": 2.7557499999999893,
+        "fte_liberados": 0.34446874999999866
+      }
+    ]
+  },
+  "autonomia": {
+    "days": 20,
+    "seed": 1,
+    "rows": [
+      {
+        "policy": "manual_fifo",
+        "fallidos_pct": 19.166666666666668,
+        "fallidos_bateria_pct": 15.666666666666666,
+        "fallidos_error_pct": 3.5,
+        "sla_pct": 98.16666666666667,
+        "sla_corporate_pct": 92.95774647887323,
+        "sin_entregar_pct": 0.0,
+        "horas_planificacion_dia": 2.0,
+        "costo_dia_usd": 77.239,
+        "costo_por_pedido_usd": 2.5746333333333333,
+        "componentes_dia_usd": {
+          "movimiento": 25.538999999999998,
+          "retrabajo": 34.5,
+          "penalidad_sla": 2.2,
+          "personal_planificacion": 15.0
+        },
+        "validator_rejections": 0,
+        "aprobaciones_dia": 0.0,
+        "viajes_autonomos_pct": 0.0,
+        "ahorro_mes_usd": 0.0,
+        "fte_liberados": 0.0
+      },
+      {
+        "policy": "sistema_plazo · nivel 1",
+        "fallidos_pct": 0.3333333333333333,
+        "fallidos_bateria_pct": 0.0,
+        "fallidos_error_pct": 0.3333333333333333,
+        "sla_pct": 99.66666666666667,
+        "sla_corporate_pct": 98.59154929577464,
+        "sin_entregar_pct": 0.0,
+        "horas_planificacion_dia": 1.1333333333333333,
+        "costo_dia_usd": 30.32,
+        "costo_por_pedido_usd": 1.0106666666666666,
+        "componentes_dia_usd": {
+          "movimiento": 20.82,
+          "retrabajo": 0.6,
+          "penalidad_sla": 0.4,
+          "personal_planificacion": 8.5
+        },
+        "validator_rejections": 0,
+        "aprobaciones_dia": 13.6,
+        "viajes_autonomos_pct": 0.0,
+        "ahorro_mes_usd": 1032.218,
+        "fte_liberados": 0.10833333333333334
+      },
+      {
+        "policy": "sistema_plazo · nivel 2",
+        "fallidos_pct": 0.5,
+        "fallidos_bateria_pct": 0.0,
+        "fallidos_error_pct": 0.5,
+        "sla_pct": 99.66666666666667,
+        "sla_corporate_pct": 98.59154929577464,
+        "sin_entregar_pct": 0.0,
+        "horas_planificacion_dia": 0.8383333333333333,
+        "costo_dia_usd": 28.2395,
+        "costo_por_pedido_usd": 0.9413166666666666,
+        "componentes_dia_usd": {
+          "movimiento": 20.651999999999997,
+          "retrabajo": 0.9,
+          "penalidad_sla": 0.4,
+          "personal_planificacion": 6.2875
+        },
+        "validator_rejections": 0,
+        "aprobaciones_dia": 7.7,
+        "viajes_autonomos_pct": 43.38235294117647,
+        "ahorro_mes_usd": 1077.989,
+        "fte_liberados": 0.14520833333333333
+      }
+    ]
+  }
+}
