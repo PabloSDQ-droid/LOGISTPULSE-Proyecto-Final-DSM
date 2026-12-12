@@ -1,0 +1,126 @@
+{
+  "timestamp": "2026-12-12T00:17:14.661185+00:00",
+  "base_url": "http://localhost:8080/api",
+  "robot_ok": "AMR-02",
+  "robot_fail": "AMR-05",
+  "idempotency_key": "A-c0118683dda54932b949b2eaea0873e2",
+  "reject_key": "A-RECHAZO-0585c8f7ba5141d6b4b90bb7a2ff547e",
+  "robots_before": {
+    "AMR-02": {
+      "id": 2,
+      "code": "AMR-02",
+      "x": 0,
+      "y": 0,
+      "battery": 90,
+      "status": "IDLE"
+    },
+    "AMR-03": {
+      "id": 3,
+      "code": "AMR-03",
+      "x": 0,
+      "y": 0,
+      "battery": 80,
+      "status": "IDLE"
+    },
+    "AMR-04": {
+      "id": 4,
+      "code": "AMR-04",
+      "x": 0,
+      "y": 0,
+      "battery": 70,
+      "status": "IDLE"
+    },
+    "AMR-05": {
+      "id": 5,
+      "code": "AMR-05",
+      "x": 0,
+      "y": 0,
+      "battery": 15,
+      "status": "IDLE"
+    },
+    "AMR-01": {
+      "id": 1,
+      "code": "AMR-01",
+      "x": 0,
+      "y": 0,
+      "battery": 100,
+      "status": "BUSY"
+    }
+  },
+  "orders_ok": [
+    {
+      "id": 5,
+      "code": "LP-AE87DEB5",
+      "customer": "DEMO A - DATOS SINTETICOS",
+      "destX": 3,
+      "destY": 0,
+      "status": "CREATED",
+      "warehouse": "CD Quito Norte",
+      "robot": null,
+      "etaMinutes": null,
+      "createdAt": "2026-12-12T00:17:15.496185392Z",
+      "links": {
+        "self": "http://localhost:8080/api/orders/5",
+        "collection": "http://localhost:8080/api/orders",
+        "dispatch": "http://localhost:8080/api/orders/5/dispatch",
+        "to-cancelled": "http://localhost:8080/api/orders/5/transitions"
+      }
+    },
+    {
+      "id": 6,
+      "code": "LP-A6DF0852",
+      "customer": "DEMO A - DATOS SINTETICOS",
+      "destX": 6,
+      "destY": 0,
+      "status": "CREATED",
+      "warehouse": "CD Quito Norte",
+      "robot": null,
+      "etaMinutes": null,
+      "createdAt": "2026-12-12T00:17:15.736583941Z",
+      "links": {
+        "self": "http://localhost:8080/api/orders/6",
+        "collection": "http://localhost:8080/api/orders",
+        "dispatch": "http://localhost:8080/api/orders/6/dispatch",
+        "to-cancelled": "http://localhost:8080/api/orders/6/transitions"
+      }
+    }
+  ],
+  "orders_fail": [
+    {
+      "id": 7,
+      "code": "LP-A871DC59",
+      "customer": "DEMO A - DATOS SINTETICOS",
+      "destX": 3,
+      "destY": 0,
+      "status": "CREATED",
+      "warehouse": "CD Quito Norte",
+      "robot": null,
+      "etaMinutes": null,
+      "createdAt": "2026-12-12T00:17:15.760456405Z",
+      "links": {
+        "self": "http://localhost:8080/api/orders/7",
+        "collection": "http://localhost:8080/api/orders",
+        "dispatch": "http://localhost:8080/api/orders/7/dispatch",
+        "to-cancelled": "http://localhost:8080/api/orders/7/transitions"
+      }
+    },
+    {
+      "id": 8,
+      "code": "LP-AF71EDE3",
+      "customer": "DEMO A - DATOS SINTETICOS",
+      "destX": 6,
+      "destY": 0,
+      "status": "CREATED",
+      "warehouse": "CD Quito Norte",
+      "robot": null,
+      "etaMinutes": null,
+      "createdAt": "2026-12-12T00:17:15.780865327Z",
+      "links": {
+        "self": "http://localhost:8080/api/orders/8",
+        "collection": "http://localhost:8080/api/orders",
+        "dispatch": "http://localhost:8080/api/orders/8/dispatch",
+        "to-cancelled": "http://localhost:8080/api/orders/8/transitions"
+      }
+    }
+  ]
+}

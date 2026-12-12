@@ -1,0 +1,19 @@
+ id | robot_code | cost 
+----+------------+------
+  1 | AMR-02     |   12
+(1 row)
+
+ id |    code     |   status   | trip_id 
+----+-------------+------------+---------
+  5 | LP-AE87DEB5 | IN_TRANSIT |       1
+  6 | LP-A6DF0852 | IN_TRANSIT |       1
+  7 | LP-A871DC59 | CREATED    |        
+  8 | LP-AF71EDE3 | CREATED    |        
+(4 rows)
+
+ id |       type       | payload | publicado 
+----+------------------+---------+-----------
+  1 | order.dispatched | 5       | t
+  2 | order.dispatched | 6       | t
+(2 rows)
+
